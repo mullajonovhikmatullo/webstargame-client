@@ -1,0 +1,1 @@
+export { default as QuizSeekApiStd } from './QuizSeekApiStd';

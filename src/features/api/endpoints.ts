@@ -1,0 +1,70 @@
+export const ENDPOINTS = {
+    AUTH: {
+        LOGIN: '/auth/login',
+        REGISTER: '/auth/register',
+        ME: '/auth/me',
+        UPDATE_ME: '/auth/me',
+    },
+    USERS: {
+        LIST: '/users',
+        DETAIL: (id: string) => `/users/${id}`,
+        CREATE: '/users',
+        UPDATE: (id: string) => `/users/${id}`,
+        DELETE: (id: string) => `/users/${id}`,
+    },
+    GROUPS: {
+        LIST: '/groups',
+        DETAIL: (id: string) => `/groups/${id}`,
+        CREATE: '/groups',
+        UPDATE: (id: string) => `/groups/${id}`,
+        DELETE: (id: string) => `/groups/${id}`,
+    },
+    CATEGORIES: {
+        LIST: '/categories',
+        DETAIL: (id: string) => `/categories/${id}`,
+        CREATE: '/categories',
+        UPDATE: (id: string) => `/categories/${id}`,
+        DELETE: (id: string) => `/categories/${id}`,
+    },
+    QUIZZES: {
+        LIST: '/quizzes',
+        DETAIL: (id: string) => `/quizzes/${id}`,
+        CREATE: '/quizzes',
+        UPDATE: (id: string) => `/quizzes/${id}`,
+        DELETE: (id: string) => `/quizzes/${id}`,
+        REORDER: '/quizzes/reorder',
+    },
+    QUESTIONS: {
+        LIST: (id: string) => `/questions?categoryId=${id}`,
+        DETAIL: (id: string) => `/questions/${id}`,
+        CREATE: '/questions',
+        UPDATE: (id: string) => `/questions/${id}`,
+        DELETE: (id: string) => `/questions/${id}`,
+        IMPORT: (categoryId: string) => `/questions/import?categoryId=${categoryId}`,
+    },
+    GAME: {
+        STUDENT_ATTEMPTS: (studentId: string) => `/game/student/${studentId}`,
+        CREATE_ATTEMPT: '/game',
+        DELETE_ATTEMPT: (id: string) => `/game/${id}`,
+    },
+    LEADERBOARD: {
+        GLOBAL: '/leaderboard',
+        GROUP: (groupId: string) => `/leaderboard/groups/${groupId}`,
+        RANK: (studentId: string) => `/leaderboard/rank/${studentId}`,
+    },
+    PROGRESS: {
+        STUDENT: (studentId: string) => `/progress/student/${studentId}`,
+    },
+    ADMIN: {
+        DASHBOARD: '/admin/dashboard',
+        RESET_ALL_STUDENTS: '/admin/students/reset-all',
+        RESET_STUDENT: (id: string) => `/admin/students/${id}/reset`,
+    },
+    STUDENT_QUIZZES: {
+        DASHBOARD: '/student/dashboard',
+        LIST: '/student/quizzes',
+        START: (id: string) => `/student/quizzes/${id}/start`,
+        SUBMIT: (id: string) => `/student/quizzes/${id}/submit`,
+        HISTORY: '/student/history',
+    },
+};
